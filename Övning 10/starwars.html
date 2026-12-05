@@ -1,11 +1,10 @@
 <!DOCTYPE html>
-<html lang="sv-SE">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uppgift 1: Star Wars Biometrics</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
 <body>
     <nav class="site-nav" aria-label="Övningar">
@@ -13,29 +12,29 @@
         <a href="starwars.html" aria-current="page">Star Wars</a>
         <a href="cards.html">Dra ett kort</a>
     </nav>
-    <div class="row">
-        <div class="column cornerLeft">
-            <label class="" for="inputNumber">Enter a number between 1 - 83 for a Starwars charachter</label>
-            <input id="inputNumber" placeholder="Number of Starwars person" min="1" max="83" type="number">
-            <p></p>
-            <label class="" for="inputName">Enter a known name of a Starwars charachter</label>
-            <input id="inputName" placeholder="Name of Starwars person" type="text">
-<p></p>
-            <button id="buttonStarWars">Get</button>
-            <p></p>
-            <textarea placeholder="JSON..." id="starWarsOutput" cols="50" rows="15"></textarea>
+    <main class="page">
+        <header class="page-header">
+            <h1>Star Wars Biometrics</h1>
+            <p>Find a character by number or name.</p>
+        </header>
+        <div class="layout">
+            <section class="panel">
+                <h2>Search</h2>
+                <label for="inputNumber">Character number (1–83)</label>
+                <input id="inputNumber" placeholder="Character number" min="1" max="83" type="number">
+                <label for="inputName">Character name</label>
+                <input id="inputName" placeholder="Character name" type="text">
+                <button id="buttonStarWars">Get</button>
+                <label for="starWarsOutput">Result text</label>
+                <textarea id="starWarsOutput" rows="10" placeholder="Result..."></textarea>
+            </section>
+            <section class="panel">
+                <h2>Character details</h2>
+                <div id="result" aria-live="polite"></div>
+            </section>
         </div>
-        <!--   <div class="column cornerRight"> -->
-        <!--  <button id="buttonGit">Git Lexicon-Net</button> -->
-        <!-- <div class="row" id="git-output"></div> -->
-        <!-- </div> -->
-        <div class="column cornerRight">
-            <div id="result" class="row"></div>
-        </div>
-    </div>
-    <footer>
-        <span>&copy; 2022 - Jonny Walter - Webmaster</span>
-    </footer>
+    </main>
+    <footer>&copy; 2022 - Jonny Walter - Webmaster</footer>
     <script src="starwars.js"></script>
 </body>
 </html>

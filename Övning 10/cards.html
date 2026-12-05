@@ -1,46 +1,41 @@
 <!DOCTYPE html>
-<html lang="sv-SE">
-
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uppgift 2: Dra ett kort</title>
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
     <nav class="site-nav" aria-label="Övningar">
         <a href="index.html">Instruktioner</a>
         <a href="starwars.html">Star Wars</a>
         <a href="cards.html" aria-current="page">Dra ett kort</a>
     </nav>
-    <div class="row">
-        <div class="column cornerLeft">
-            <label class="" for="inputNumber">Enter a number between 1 - 52 for a Card</label>
-            <p></p>
-            <input class="inputCards"  id="inputNumber" placeholder="1-52" min="1" max="52" type="number">
-            <p></p>
-            <label class="" for="inputName">Card code:</label><br>
-            <input class="inputCards" id="inputName" placeholder="code" type="text">
-            <p></p>
-            <button id="buttonCards">Get</button>
-            <p></p>
-            <textarea placeholder="JSON..." id="cardsOutput" cols="40" rows="15"></textarea>
-            <p></p>
+    <main class="page">
+        <header class="page-header">
+            <h1>Dra ett kort</h1>
+            <p>Draw cards from a new deck.</p>
+        </header>
+        <div class="layout">
+            <section class="panel">
+                <h2>Draw cards</h2>
+                <label for="inputNumber">Number of cards (1–52)</label>
+                <input class="inputCards" id="inputNumber" placeholder="1–52" min="1" max="52" type="number">
+                <label for="inputName">Card code</label>
+                <input class="inputCards" id="inputName" placeholder="Code" type="text">
+                <button id="buttonCards">Get</button>
+                <label for="cardsOutput">Result text</label>
+                <textarea id="cardsOutput" rows="10" placeholder="Result..."></textarea>
+            </section>
+            <section class="panel">
+                <h2>Card details</h2>
+                <img id="card-image" src="" alt="Drawn playing card">
+                <div id="result" aria-live="polite"></div>
+            </section>
         </div>
-         
-        
-        <div class="column cornerRight">
-            <img id="card-image" class="row" src="" alt="card-image">
-            <div id="result" class="row"></div>
-        </div>
-    </div>
-
-    <footer>
-        <span>&copy; 2022 - Jonny Walter - Webmaster</span>
-    </footer>
+    </main>
+    <footer>&copy; 2022 - Jonny Walter - Webmaster</footer>
     <script src="cards.js"></script>
 </body>
-
 </html>
