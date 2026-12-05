@@ -280,3 +280,135 @@ img {
     aspect-ratio: auto 226 / 314;
     height: 314px;    
 }
+
+/* Exercise layout and navigation */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-nav {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .25rem;
+    padding: .5rem 1rem;
+    background-color: #d3e2f6;
+    border-bottom: 1px solid #6b8ebd;
+}
+
+a, a:visited {
+    color: #123967;
+    text-decoration: underline;
+    text-decoration-style: solid;
+    text-underline-offset: .15em;
+    padding: 0;
+}
+
+a:hover, a:focus-visible {
+    color: #001b3a;
+    text-decoration-thickness: 2px;
+}
+
+.site-nav a, .site-nav a:visited {
+    display: inline-block;
+    padding: .5rem .75rem;
+    border-radius: .4rem;
+}
+
+.site-nav a[aria-current="page"] {
+    background-color: #fff;
+}
+
+body > .row {
+    width: calc(100% - 2rem);
+    max-width: 72rem;
+    margin: 1rem auto;
+    padding: .75rem;
+    gap: .75rem;
+    align-items: stretch;
+}
+
+.column {
+    flex: 1 1 20rem;
+    min-width: 0;
+    width: auto;
+    float: none;
+    padding: 1.25rem;
+    border-radius: 1rem;
+}
+
+.instructions {
+    flex-basis: 100%;
+}
+
+.instructions li {
+    margin-bottom: .5rem;
+}
+
+label {
+    display: block;
+    padding: 0;
+    margin-bottom: .4rem;
+}
+
+input, .inputCards {
+    display: block;
+    float: none;
+    width: 100%;
+    max-width: 28rem;
+    margin: 0 0 1rem;
+}
+
+button {
+    width: auto;
+    min-width: 6rem;
+    color: #123967;
+    margin: 0 0 1rem;
+}
+
+button:hover {
+    color: #001b3a;
+}
+
+textarea {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem;
+}
+
+p:empty {
+    display: none;
+}
+
+#result {
+    display: block;
+    min-width: 0;
+    margin: .5rem 0 0;
+}
+
+#result .row {
+    display: block;
+    margin: 0;
+}
+
+#card-image {
+    max-width: 100%;
+    height: auto;
+    margin: 0;
+}
+
+#card-image[src=""] {
+    display: none;
+}
+
+footer {
+    position: static;
+    margin-top: auto;
+    border-top-width: .5rem;
+    border-radius: 0;
+}
