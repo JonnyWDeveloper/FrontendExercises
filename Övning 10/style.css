@@ -188,29 +188,29 @@ footer {
     font-size: .875rem;
 }
 
-.starwars-page .site-nav {
+.exercise-page .site-nav {
     padding-inline: 1rem;
 }
 
-.starwars-page .page {
+.exercise-page .page {
     width: calc(100% - 2rem);
     display: flex;
     flex-direction: column;
 }
 
 @media (min-width: 701px) {
-    .starwars-page .layout {
+    .exercise-page .layout {
         flex: 1;
         align-items: stretch;
     }
 
-    .starwars-page .panel:first-child {
+    .exercise-page .panel:first-child {
         display: flex;
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .starwars-page textarea {
+    .exercise-page textarea {
         flex: 1;
     }
 }
