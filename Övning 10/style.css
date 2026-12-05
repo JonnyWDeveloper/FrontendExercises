@@ -188,6 +188,33 @@ footer {
     font-size: .875rem;
 }
 
+.starwars-page .site-nav {
+    padding-inline: 1rem;
+}
+
+.starwars-page .page {
+    width: calc(100% - 2rem);
+    display: flex;
+    flex-direction: column;
+}
+
+@media (min-width: 701px) {
+    .starwars-page .layout {
+        flex: 1;
+        align-items: stretch;
+    }
+
+    .starwars-page .panel:first-child {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .starwars-page textarea {
+        flex: 1;
+    }
+}
+
 @media (max-width: 700px) {
     .page {
         margin: 1.25rem auto;
