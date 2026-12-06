@@ -19,9 +19,6 @@ const stopNumber = document.querySelector("#stopNumber");
 const bish = document.querySelector("#bish");
 const bosh = document.querySelector("#bosh");
 const error = document.querySelector("#error");
-let bishbosh = 0;
-
-
 function validate() {    //Validate: print error message.
     error.textContent = "";
     if (inputsAreEmpty()) {
@@ -60,15 +57,12 @@ function valueMinMax() {
         getBishNumber() >= minValue &&
         getBoshNumber() <= maxValue &&
         getBoshNumber() >= minValue &&
-        getStartNumber() <= getStopNumber()
+        Number(getStartNumber()) <= Number(getStopNumber())
     ) {
         return true;
     } else {
         return false;
     }
-}
-function multiplyBishBosh() {
-    return (bishbosh = bish.value * bosh.value);
 }
 function getStartNumber() {
     //Start: set START loop value, from input field.
@@ -87,9 +81,10 @@ function getBoshNumber() {
     return bosh.value;
 }
 function bishbosh2() {
-    for (let i = start.value; i <= stopNumber.value; i++) {
+    output2.textContent = "Result: ";
+    for (let i = Number(start.value); i <= Number(stopNumber.value); i++) {
         let result = "";
-        if (i % multiplyBishBosh() == 0) {
+        if (i % bish.value == 0 && i % bosh.value == 0) {
             result = "Bish-Bosh";
         } else if (i % bish.value == 0) {
             result = "Bish";
@@ -98,7 +93,7 @@ function bishbosh2() {
         } else if (result == "") {
             result = i.toString(); //Otherwise print the number.
         }
-        output.innerHTML += `&nbsp;&nbsp;&nbsp;${result}`;
+        output2.innerHTML += `&nbsp;&nbsp;&nbsp;${result}`;
     }
 }
 bishbutton.addEventListener("click", validate);

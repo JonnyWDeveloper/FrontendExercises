@@ -201,3 +201,13 @@ span {
 span:hover {
     color: white;
 }
+
+@media (max-width: 600px) {
+    .column {
+        width: 100%;
+    }
+
+    .addButton {
+        width: auto;
+    }
+}

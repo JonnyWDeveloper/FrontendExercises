@@ -6,9 +6,19 @@ body {
     flex-direction: column;
     position: relative;
     margin: 0;
-    padding: 3rem;
+    padding: 3rem 3rem 5rem;
     min-height: 100vh;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+#output1 {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 1rem 1rem 5rem;
+    }
 }
 
 header {
