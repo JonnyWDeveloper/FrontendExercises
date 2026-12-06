@@ -1,86 +1,59 @@
+const buttonCards = document.querySelector('#buttonCards');
+const cardsOutput = document.querySelector('#cardsOutput');
+const inputNumber = document.querySelector('#inputNumber');
+const result = document.querySelector('#result');
 
-///////     Uppgift 2: Dra ett kort   ///////
+const getCards = async () => {
+    const count = Number(inputNumber.value);
+    result.replaceChildren();
+    cardsOutput.value = '';
 
-let buttonCards = document.querySelector('#buttonCards');
-let cardsOutput = document.querySelector('#cardsOutput');
-let inputNumber = document.querySelector('#inputNumber');
-let inputName = document.querySelector('#inputName');
-let result = document.querySelector('#result');
-let cardImage = document.querySelector('#card-image');
-let uri = `https://deckofcardsapi.com/api/deck/new/draw/?count=`;
-let uriCode = `https://deckofcardsapi.com/api/deck/new/shuffle/?cards=`;
-
-const getCards = () => {
-
-    let url = "";
-
-    if (inputNumber.value > 0) { //Either search by Number or Name, not both.
-        url = uri + inputNumber.value;
-        inputName.value = "";
-    } else {
-        url = uriCode + inputName.value;
-        inputNumber.value = "";
+    if (!inputNumber.value || !Number.isInteger(count) || count < 1 || count > 52) {
+        result.textContent = 'Enter a whole number between 1 and 52.';
+        return;
     }
-    fetch(url, {
-        method: 'GET',
-        headers: {
-            'Accept': 'application/json'
+
+    buttonCards.disabled = true;
+    result.textContent = 'Drawing cards...';
+
+    try {
+        const response = await fetch(`https://deckofcardsapi.com/api/deck/new/draw/?count=${count}`);
+        if (!response.ok) {
+            throw new Error(`Request failed (${response.status}).`);
         }
-    })
-        .then(res => {
-            return res.json();
-        })
-        .then(data => {
-            result.innerHTML = '';
-            let objectProperties = "";
-            let remaining = "";
-            let deck_id = "";
+        const data = await response.json();
+        if (!data.success || !Array.isArray(data.cards) || data.cards.length !== count) {
+            throw new Error(data.error || 'The deck service returned an unexpected response.');
+        }
 
-            if (inputNumber.value > 0) {
-                objectProperties = data.cards[0];
-                remaining = data.remaining;
-                deck_id = data.deck_id;
-            }
-            else {
-                /* objectProperties = data.cards[0];
-                remaining = data.remaining;
-                deck_id = data.deck_id; */
-                alert("Enter a number!");
-            }
+        result.replaceChildren();
+        const summary = document.createElement('p');
+        summary.textContent = `Cards remaining: ${data.remaining}`;
+        result.append(summary);
 
-            let counter = 0;
+        const list = document.createElement('div');
+        list.className = 'drawn-cards';
+        const lines = [`Cards remaining: ${data.remaining}`];
+        data.cards.forEach(card => {
+            const name = `${card.value} of ${card.suit}`;
+            const item = document.createElement('div');
+            item.className = 'drawn-card';
+            const image = document.createElement('img');
+            image.src = card.image;
+            image.alt = name;
+            const details = document.createElement('p');
+            details.textContent = `${name} (${card.code})`;
+            item.append(image, details);
+            list.append(item);
+            lines.push(details.textContent);
+        });
+        result.append(list);
+        cardsOutput.value = lines.join('\n');
+    } catch (error) {
+        result.textContent = `Unable to draw cards: ${error.message}`;
+    } finally {
+        buttonCards.disabled = false;
+    }
+};
 
-            Object.keys(objectProperties).forEach(key => {
-                // Example: 👉️ "value", "suite"
-                // Example: 👉️ "7", "HEARTS"
-                counter++;
-                cardImage.src = objectProperties.images.png;
-
-                if (counter === 1) { //Do only once!
-                    result.innerHTML += `
-                    <div id="outputJS" style="border-width: 0;" >
-                    <p style="font-style: italic;">remaining:<span style="font-style: normal;"> ${remaining}</span></p><p></p>`
-                }
-                if (key === "images") {
-                    result.innerHTML += `<p style="font-style: italic;">${key}: <span style="font-style: normal;">svg & png</span></p><p></p>`
-
-                } else {
-                    result.innerHTML += `<p style="font-style: italic;">${key}: <span style="font-style: normal;"> ${objectProperties[key]} </span></p><p></p>`
-                }
-
-                if (counter === Object.keys(objectProperties).length) {//Do once, lastly!
-
-                    result.innerHTML +=
-                        `<a href="${objectProperties.images.svg}" class="">${objectProperties.images.svg}</a>\n
-                    <a href="${objectProperties.images.png}" class="">${objectProperties.images.png}</a>                    
-                    </div>`
-                }
-                cardsOutput.value = result.innerText;
-                inputName.placeholder = objectProperties.code;
-                inputNumber.placeholder = deck_id;
-            });
-        })
-        .catch(error => alert(error + " \nEnter a correct value!"));
-    // .catch(err => result.innerHTML += '<span style="color: red" class="row"> ERROR: ' + err + "</span>");
-}
 buttonCards.addEventListener('click', getCards);

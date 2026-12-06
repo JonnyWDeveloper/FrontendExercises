@@ -1,5 +1,5 @@
-# Övning 10
+# Exercise 10
 
-En samling övningar med Star Wars- och kortleks-API:er.
+Exercises using the Star Wars and Deck of Cards APIs. An internet connection is required.
 
-[Öppna demon](https://jonnywdeveloper.github.io/FrontendExercises/%C3%96vning%2010/)
+[Open the demo](https://jonnywdeveloper.github.io/FrontendExercises/%C3%96vning%2010/)

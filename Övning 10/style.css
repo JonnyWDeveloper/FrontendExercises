@@ -169,16 +169,18 @@ button:hover {
     margin-top: .5rem;
 }
 
-#card-image {
+.drawn-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.drawn-card img {
     display: block;
     max-width: 100%;
     width: 226px;
     height: auto;
-    margin: 0 auto 1rem;
-}
-
-#card-image[src=""] {
-    display: none;
+    margin: 0 auto .5rem;
 }
 
 footer {
