@@ -33,7 +33,7 @@ test('shows the corresponding image for number and name searches', async () => {
         elements.inputName.value = byNumber ? '' : 'Luke';
         await elements.buttonStarWars.click();
         const image = elements['character-image'];
-        assert.equal(image.src, 'https://starwars-visualguide.com/assets/img/characters/1.jpg');
+        assert.equal(image.src, 'https://raw.githubusercontent.com/vieraboschkova/swapi-gallery/main/static/assets/img/people/1.jpg');
         assert.equal(image.alt, 'Luke Skywalker');
         assert.equal(image.hidden, true);
         image.onload();

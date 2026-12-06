@@ -104,7 +104,7 @@ const getStarWarsCharacter = () => {
 
             if (/^\d+$/.test(String(uid))) {
                 characterImage.alt = objectProperties.name;
-                characterImage.src = `https://starwars-visualguide.com/assets/img/characters/${uid}.jpg`;
+                characterImage.src = `https://raw.githubusercontent.com/vieraboschkova/swapi-gallery/main/static/assets/img/people/${uid}.jpg`;
             } else {
                 imageUnavailable.hidden = false;
             }
