@@ -116,6 +116,10 @@ ul li.checked {
     padding-left: 6rem;
 }
 
+ul li.checked:hover {
+    background-color: rgb(140, 176, 243);
+}
+
 /* Add a "checked" mark when clicked on */
 ul li.checked::before {
     content: '';
@@ -155,26 +159,30 @@ ul li.checked::before {
 }
 
 /* Style the input */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
 input {
+    flex: 1;
+    min-width: 0;
     margin: 0;
     border: 2px;
     border-color: rgb(166, 194, 245);
     border-radius: 5px;
     border-style: solid;
-    width: 70%;
     padding: 10px;
     font-size: 16px;
-    padding: 10px;
-    float: inline-start;
 }
 
 /* Style the "Add" button */
 .addButton {
     padding: 10px;
-    width: 20%;
     background-color: rgb(166, 194, 245);
-    color: white;
-    margin: .5em 0;
+    color: #1d2b42;
+    margin: 0;
     font-weight: normal;
     text-align: center;
     font-size: 1rem;
@@ -183,15 +191,15 @@ input {
     border-radius: 5px;
     border-style: solid;
     border-color:rgb(140, 176, 243);
-    margin-left: 1rem;
 }
 
 .addButton:hover {
-   
     background-color: rgb(140, 176, 243);
-    color: white;
-    float: inline-end;
+}
 
+.addButton:focus-visible {
+    outline: 2px solid #1d2b42;
+    outline-offset: 2px;
 }
 
 span {
@@ -207,7 +215,4 @@ span:hover {
         width: 100%;
     }
 
-    .addButton {
-        width: auto;
-    }
 }
