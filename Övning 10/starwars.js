@@ -45,20 +45,38 @@ let starWarsOutput = document.querySelector('#starWarsOutput');
 let inputNumber = document.querySelector('#inputNumber');
 let inputName = document.querySelector('#inputName');
 let result = document.querySelector('#result');
+let characterImage = document.querySelector('#character-image');
+let imageUnavailable = document.querySelector('#image-unavailable');
 let uri = `https://www.swapi.tech/api/people/`;
 let uriName = `https://www.swapi.tech/api/people/?name=`;
 
+characterImage.onload = () => {
+    characterImage.hidden = false;
+    imageUnavailable.hidden = true;
+};
+characterImage.onerror = () => {
+    characterImage.hidden = true;
+    imageUnavailable.hidden = false;
+};
+
 const getStarWarsCharacter = () => {
     let url = "";
+    const searchByNumber = inputNumber.value > 0;
+    characterImage.hidden = true;
+    characterImage.removeAttribute('src');
+    imageUnavailable.hidden = true;
+    result.innerHTML = '';
+    starWarsOutput.value = '';
+    buttonStarWars.disabled = true;
 
-    if (inputNumber.value > 0) { //Either search by Number or Name, not both.
+    if (searchByNumber) { //Either search by Number or Name, not both.
         inputName.value = "";
         url = uri + inputNumber.value;
     } else {
         inputNumber.value = "";
         url = uriName + inputName.value;
     }
-    fetch(url, {
+    return fetch(url, {
         method: 'GET',
         headers: {
             'Accept': 'application/json'
@@ -73,7 +91,7 @@ const getStarWarsCharacter = () => {
             let description = "";
             let uid = "";
 
-            if (inputNumber.value > 0) {
+            if (searchByNumber) {
                 objectProperties = data.result.properties;
                 description = data.result.description;
                 uid = data.result.uid;
@@ -82,6 +100,13 @@ const getStarWarsCharacter = () => {
                 objectProperties = data.result[0].properties;
                 description = data.result[0].description;
                 uid = data.result[0].uid;
+            }
+
+            if (/^\d+$/.test(String(uid))) {
+                characterImage.alt = objectProperties.name;
+                characterImage.src = `https://starwars-visualguide.com/assets/img/characters/${uid}.jpg`;
+            } else {
+                imageUnavailable.hidden = false;
             }
 
             let counter = 0;
@@ -113,7 +138,8 @@ const getStarWarsCharacter = () => {
                 inputNumber.placeholder = uid;
             });
         })
-        .catch(error => alert(error + " \nEnter a correct value!"));
+        .catch(error => alert(error + " \nEnter a correct value!"))
+        .finally(() => { buttonStarWars.disabled = false; });
     // .catch(err => result.innerHTML += '<span style="color: red" class="row"> ERROR: ' + err + "</span>");
 }
 function resetInputName() {

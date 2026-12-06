@@ -169,6 +169,15 @@ button:hover {
     margin-top: .5rem;
 }
 
+#character-image:not([hidden]) {
+    display: block;
+    max-width: 100%;
+    width: 220px;
+    height: auto;
+    margin-bottom: 1rem;
+    border-radius: .5rem;
+}
+
 .drawn-cards {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
