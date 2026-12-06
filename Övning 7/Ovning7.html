@@ -19,8 +19,8 @@
     html {
       position: relative;
       min-height: 100vh;
-      min-width: 100vh;
-      margin: auto;
+      width: 100%;
+      margin: 0;
       overflow-x: hidden;
       scrollbar-color: #381e2d #040404;
       scrollbar-width: thin;
@@ -40,7 +40,7 @@
     body {
       background-color: #040404;
       color: slategray;
-      margin: auto;
+      margin: 0;
     }
 
     footer {
@@ -61,8 +61,9 @@
     }
 
     article {
-      display: inline-block;
-      width: 50%;
+      display: block;
+      width: min(800px, calc(100% - 2rem));
+      margin: 0 auto;
     }
 
     iframe {
@@ -107,7 +108,6 @@
       text-decoration: wavy;
       font-weight: bolder;
       text-underline-offset: 8px;
-      font-family: WakandaForever;
     }
 
     a:hover {
