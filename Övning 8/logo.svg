@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="229" height="63" viewBox="0 0 229 63">
+    <rect width="229" height="63" rx="12" fill="#24150f"/>
+    <ellipse cx="30" cy="31.5" rx="14" ry="19" transform="rotate(25 30 31.5)" fill="#ff986b"/>
+    <path d="M25 14c8 9 2 17 10 35" fill="none" stroke="#24150f" stroke-width="2"/>
+    <text x="54" y="27" fill="#fff" font-family="Georgia, serif" font-size="21" font-weight="bold">Coffee</text>
+    <text x="54" y="49" fill="#ff986b" font-family="Georgia, serif" font-size="21" font-weight="bold">Affection</text>
+</svg>
