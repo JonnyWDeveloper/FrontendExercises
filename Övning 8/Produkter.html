@@ -33,6 +33,7 @@
         body {
             flex-direction: column;
             position: relative;
+            isolation: isolate;
             margin: 0;
             padding-bottom: 6rem;
             min-height: 100vh;
@@ -610,7 +611,7 @@
                     </div>
                 </div>
                 <!-- VIDEO -->
-                <div class="container"> <video muted autoplay loop>
+                <div class="container"> <video muted autoplay loop playsinline>
                         <source src="https://cdn.shopify.com/videos/c/o/v/edda55741bb340d8a2289c14cd54370b.mp4"
                             type="video/mp4">
                     </video></div>
